@@ -1,0 +1,101 @@
+/* ===== anggota.css : khusus halaman anggota/siswa (gaya website) ===== */
+.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:12px clamp(16px,4vw,32px);display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.nav .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--heading)}
+.nav .brand span{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#dcd9ff,#cdeee0)}
+.nav .links{display:flex;gap:6px;flex:1}
+.nav .links a{padding:8px 16px;border-radius:99px;color:var(--text);font-size:.9rem;font-weight:500;transition:.2s}
+.nav .links a:hover,.nav .links a.aktif{background:var(--primary-soft);color:var(--primary-dark)}
+.nav .user{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--muted)}
+.nav .avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9a9ff0,#6d72d6);color:#fff;font-weight:700}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+
+/* Hero */
+.hero{margin:28px 0;padding:clamp(28px,5vw,56px);border-radius:28px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#e8e6ff 0%,#f3e9ff 50%,#ddf5e9 100%)}
+.hero::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:#d4d1ff;opacity:.5;right:-70px;top:-100px}
+.hero::after{content:"📖";position:absolute;right:6%;bottom:-18px;font-size:130px;opacity:.2;transform:rotate(8deg)}
+.hero>*{position:relative;z-index:1}
+.hero .tag{display:inline-block;background:#fff;padding:5px 14px;border-radius:99px;font-size:.78rem;font-weight:600;color:var(--primary-dark);margin-bottom:14px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(1.6rem,3.4vw,2.4rem);max-width:560px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p{color:#6b6f92;max-width:480px;margin-bottom:22px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Statistik */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:34px}
+.stat{display:flex;align-items:center;gap:16px;background:#fff;padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat .ico{width:54px;height:54px}.stat small{display:block;color:var(--muted);font-size:.8rem}.stat b{font-size:1.8rem;line-height:1.1;color:var(--heading)}
+
+/* Menu */
+.section-head{margin:8px 0 18px}.section-head h3{font-size:1.2rem;margin-bottom:2px}.section-head p{color:var(--muted);font-size:.9rem}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-bottom:36px}
+.menu-item{display:flex;flex-direction:column;gap:6px;padding:26px;border-radius:var(--radius);background:#fff;color:var(--text);box-shadow:var(--shadow);transition:.25s;border:1px solid transparent}
+.menu-item:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--primary-soft);color:var(--text)}
+.menu-item .ico{width:56px;height:56px;font-size:27px;margin-bottom:8px}
+.menu-item b{font-size:1.02rem;color:var(--heading)}.menu-item small{color:var(--muted);font-size:.86rem}
+
+.footer{margin-top:50px;padding:26px 0;text-align:center;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line)}
+@media(max-width:700px){.nav-in{gap:12px}.nav .links{order:3;width:100%;overflow-x:auto}.nav .user span.nama{display:none}}
+
+/* ===== Halaman E-Catalog & Riwayat ===== */
+.page-hero{margin:28px 0 22px;padding:clamp(24px,4vw,40px);border-radius:26px;background:linear-gradient(120deg,#e8e6ff 0%,#f3e9ff 55%,#ddf5e9 100%)}
+.page-hero h1{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:4px}
+.page-hero p{color:#6b6f92;margin-bottom:0;max-width:560px}
+.search-bar{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.search-bar input{flex:2;min-width:220px;background:#fff}
+.search-bar select{flex:1;min-width:170px;background:#fff}
+.hasil-info{margin:4px 2px 16px;color:var(--muted);font-size:.88rem}
+
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;margin-bottom:30px}
+.book-card{display:flex;flex-direction:column;gap:4px;background:#fff;padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);transition:.25s;border:1px solid transparent}
+.book-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--primary-soft)}
+.book-card .cover{height:120px;border-radius:14px;display:grid;place-items:center;font-size:3rem;margin-bottom:10px;background:linear-gradient(135deg,#dcd9ff,#cfc9ff)}
+.book-card:nth-child(3n+2) .cover{background:linear-gradient(135deg,#cdeee0,#bfe6f5)}
+.book-card:nth-child(3n) .cover{background:linear-gradient(135deg,#ffe3c8,#ffd0dc)}
+.book-card h4{font-size:1rem;margin:0;line-height:1.35}
+.book-card .penulis{color:var(--text);font-size:.88rem;margin:0}
+.book-card .meta{color:var(--muted);font-size:.8rem;margin:0}
+.book-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.book-card .stok{margin-top:auto;padding:8px 12px;border-radius:10px;font-size:.82rem;font-weight:600;text-align:center}
+.book-card .stok.ada{background:var(--mint);color:var(--mint-text)}
+.book-card .stok.habis{background:var(--rose);color:var(--rose-text)}
+.kosong{grid-column:1/-1;text-align:center;padding:50px 20px;background:#fff;border-radius:var(--radius);color:var(--muted);box-shadow:var(--shadow)}
+
+.pager{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.pager a{min-width:38px;text-align:center;padding:8px 12px;border-radius:10px;background:#fff;box-shadow:var(--shadow);font-size:.88rem;font-weight:500}
+.pager a.on{background:linear-gradient(135deg,#7a7fe0,#6268d0);color:#fff}
+.page-hero + .stats{margin-top:0}
+
+/* ===== Tabel tanpa geser: teks boleh turun baris (selektor lebih kuat, tetap berlaku walau base.css lama) ===== */
+.table-wrap table{width:100%;table-layout:auto}
+.table-wrap th,.table-wrap td{padding:12px 10px;white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:middle}
+.table-wrap th{white-space:nowrap;overflow-wrap:normal}
+.table-wrap .badge{white-space:normal;display:inline-block;margin:2px 2px 2px 0}
+.table-wrap td.aksi{white-space:normal;word-break:normal;min-width:120px}
+.table-wrap td.aksi>*{margin:2px 4px 2px 0}
+.table-wrap td.aksi form{display:inline-block}
+
+/* ===== Pinjam buku (dashboard & katalog) ===== */
+.pinjam-card{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:34px}
+.pinjam-form{display:flex;gap:12px;flex-wrap:wrap}
+.pinjam-form select{flex:1;min-width:240px}
+.pinjam-card .aturan{margin:14px 0 0;color:var(--muted);font-size:.86rem}
+.btn-pinjam{width:100%;margin-top:8px;padding:10px}
+.book-card form{margin:0}
+
+.aturan-hero{margin-top:8px;font-size:.84rem;color:var(--muted)}
+
+/* ===== Foto cover di E-Catalog ===== */
+.cover-img{width:100%;height:190px;object-fit:cover;border-radius:14px;margin-bottom:10px;background:#f1f0fb}
+
+/* ===== Cover utuh (rasio buku 3:4, tidak terpotong) ===== */
+.book-card .cover,.book-card .cover-img{width:100%;height:auto;aspect-ratio:3/4;border-radius:14px;margin-bottom:10px}
+.book-card .cover-img{display:block;object-fit:contain;background:#f4f3fc;cursor:zoom-in}
+.book-card .cover{font-size:3.4rem}
+
+/* Perbesar foto saat diklik */
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(30,32,60,.82);backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(92vw,560px);max-height:90vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);background:#fff}

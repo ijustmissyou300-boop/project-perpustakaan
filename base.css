@@ -1,0 +1,62 @@
+/* ===== base.css : dipakai SEMUA halaman (warna, tombol, form, tabel, badge) ===== */
+:root{
+  --bg:#f8f7fc; --card:#ffffff; --text:#3d4160; --heading:#2b2f4f; --muted:#8c90ab; --line:#ebe9f5;
+  --primary:#6d72d6; --primary-dark:#5a5fc4; --primary-soft:#eeeeff;
+  --mint:#dff5ea;  --mint-text:#2c8a61;
+  --peach:#ffecd9; --peach-text:#c0661a;
+  --sky:#e1f0fc;   --sky-text:#2c79b3;
+  --rose:#fde6ec;  --rose-text:#c4456a;
+  --lilac:#f1e8ff;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 6px 24px rgba(109,114,214,.10); --shadow-lg:0 14px 40px rgba(109,114,214,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Poppins","Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--primary-dark);text-decoration:none}
+h1,h2,h3,h4{margin:0 0 8px;color:var(--heading);line-height:1.3}
+p{margin:0 0 10px}
+
+/* Form */
+label{display:block;margin:16px 0 6px;font-size:.82rem;font-weight:600;color:var(--muted)}
+input,select,textarea{width:100%;padding:13px 16px;font:inherit;font-size:.93rem;color:var(--text);background:#fbfbfe;border:1.5px solid var(--line);border-radius:var(--radius-sm);transition:.2s}
+input::placeholder{color:#b4b7cc}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(109,114,214,.14)}
+
+/* Tombol */
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:auto;padding:12px 22px;font:inherit;font-weight:600;font-size:.92rem;color:#fff;cursor:pointer;
+  background:linear-gradient(135deg,#7a7fe0,#6268d0);border:0;border-radius:var(--radius-sm);box-shadow:0 6px 16px rgba(109,114,214,.30);transition:.2s}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(109,114,214,.38);color:#fff}
+.btn-soft{background:var(--primary-soft);color:var(--primary-dark);box-shadow:none}
+.btn-soft:hover{background:#e0e0ff;color:var(--primary-dark);box-shadow:none}
+.btn-danger{background:var(--rose);color:var(--rose-text);box-shadow:none}
+.btn-danger:hover{background:#fbd3de;color:var(--rose-text);box-shadow:none}
+.btn-sm{padding:7px 14px;font-size:.8rem;border-radius:10px}
+
+/* Alert & badge */
+.alert{padding:13px 18px;border-radius:var(--radius-sm);margin:14px 0;font-size:.88rem;word-break:break-word}
+.alert-error{background:var(--rose);color:var(--rose-text)}
+.alert-ok{background:var(--mint);color:var(--mint-text)}
+.alert-info{background:var(--sky);color:var(--sky-text)}
+.badge{display:inline-block;padding:4px 13px;border-radius:99px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.badge-ok{background:var(--mint);color:var(--mint-text)}
+.badge-warn{background:var(--peach);color:var(--peach-text)}
+.badge-info{background:var(--sky);color:var(--sky-text)}
+.badge-danger{background:var(--rose);color:var(--rose-text)}
+
+/* Kartu & tabel */
+.card{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.table-wrap{overflow-x:auto;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th{background:#f6f5ff;color:var(--muted);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+th,td{padding:13px 14px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);font-size:.9rem;white-space:normal;word-break:normal;overflow-wrap:break-word}
+th{white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td,tr:hover>td{background:#fbfaff}
+
+/* Ikon berwarna (dipakai kartu menu & statistik) */
+.ico{display:grid;place-items:center;font-size:24px;border-radius:16px}
+.ico-lavender{background:var(--primary-soft)}.ico-mint{background:var(--mint)}
+.ico-peach{background:var(--peach)}.ico-sky{background:var(--sky)}.ico-rose{background:var(--rose)}
+
+@media print{.no-print{display:none!important}body{background:#fff}.card,.table-wrap{box-shadow:none}}

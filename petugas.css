@@ -1,0 +1,95 @@
+/* ===== petugas.css : khusus panel petugas (sidebar + statistik) ===== */
+.app-layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:262px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.sidebar .brand{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--heading);padding:0 10px 24px;font-size:1.05rem}
+.sidebar .brand span{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,#dcd9ff,#cdeee0)}
+.sidebar .label{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:10px 14px 6px;font-weight:600}
+.sidebar a.link{display:flex;align-items:center;gap:13px;padding:12px 15px;border-radius:14px;color:var(--text);font-size:.92rem;font-weight:500;transition:.2s}
+.sidebar a.link:hover{background:var(--primary-soft);color:var(--primary-dark);transform:translateX(3px)}
+.sidebar a.link.aktif{background:linear-gradient(135deg,#7a7fe0,#6268d0);color:#fff;box-shadow:0 8px 18px rgba(109,114,214,.32)}
+.sidebar .spacer{flex:1}
+.sidebar .profil{display:flex;gap:12px;align-items:center;padding:13px;border-radius:16px;background:#f6f5ff;margin-bottom:8px}
+.sidebar .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9a9ff0,#6d72d6);color:#fff;font-weight:700}
+.sidebar .profil b{display:block;font-size:.9rem;line-height:1.25}
+.sidebar .profil small{color:var(--muted)}
+
+/* Konten */
+.main{flex:1;min-width:0;padding:30px clamp(16px,3vw,44px) 50px}
+.banner{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:28px 32px;border-radius:24px;margin-bottom:26px;background:linear-gradient(120deg,#e8e6ff 0%,#f2e9ff 55%,#e0f5ea 100%)}
+.banner::after{content:"📚";position:absolute;right:26px;bottom:-14px;font-size:96px;opacity:.16;transform:rotate(-10deg)}
+.banner h2{font-size:1.5rem;margin-bottom:2px}.banner p{margin:0;color:#6b6f92}
+.banner .tanggal{background:#fff;padding:8px 18px;border-radius:99px;font-size:.84rem;font-weight:600;color:var(--primary-dark);box-shadow:var(--shadow);position:relative;z-index:1}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-bottom:30px}
+.stat-card{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.25s;border:1px solid transparent}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary-soft)}
+.stat-card .ico{width:58px;height:58px;font-size:27px}
+.stat-card small{display:block;color:var(--muted);font-size:.8rem}
+.stat-card b{font-size:1.9rem;line-height:1.1;color:var(--heading)}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 16px}
+.section-title h3{margin:0;font-size:1.1rem}
+
+@media(max-width:860px){
+  .app-layout{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px 14px;gap:6px}
+  .sidebar .label,.sidebar .spacer,.sidebar .profil{display:none}
+  .sidebar .brand{padding:0 10px 0 0}.sidebar a.link{padding:9px 12px;font-size:.85rem}
+  .banner{padding:22px}
+}
+@media print{.sidebar{display:none!important}.main{padding:0}}
+
+/* ===== Form kelola admin ===== */
+.form-inline{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-top:6px}
+.form-inline label{margin-top:8px}
+.form-mini{display:flex;gap:8px;align-items:center}.form-mini input{min-width:150px;padding:8px 12px;font-size:.84rem}
+.card h3{margin-bottom:4px}
+@media(max-width:760px){.form-inline{grid-template-columns:1fr}}
+
+/* ===== Form & tabel halaman CRUD ===== */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 16px;margin-top:6px}
+.aksi{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.aksi form{margin:0}
+td.aksi{display:table-cell;white-space:nowrap}td.aksi>*{display:inline-block;vertical-align:middle;margin-right:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:200px}
+.pager{display:flex;gap:8px;margin:20px 0;flex-wrap:wrap}
+.pager a{min-width:38px;text-align:center;padding:8px 12px;border-radius:10px;background:#fff;box-shadow:var(--shadow);font-size:.88rem;font-weight:500}
+.pager a.on{background:linear-gradient(135deg,#7a7fe0,#6268d0);color:#fff}
+.form-inline .aksi{align-self:end}
+
+/* Rapikan form: kolom sejajar di bawah walau label ada yang 2 baris */
+.form-grid>div{display:flex;flex-direction:column;justify-content:flex-end}
+.form-grid label{margin-top:8px;line-height:1.3}
+.form-grid .aksi{flex-direction:row;justify-content:flex-start}
+
+/* Tabel pas selebar halaman (tidak perlu digeser) */
+.table-wrap table{table-layout:auto;width:100%}
+td.aksi{white-space:nowrap;word-break:normal}
+.table-wrap .badge{white-space:nowrap}
+
+/* ===== Tabel tanpa geser: teks boleh turun baris (selektor lebih kuat, tetap berlaku walau base.css lama) ===== */
+.table-wrap table{width:100%;table-layout:auto}
+.table-wrap th,.table-wrap td{padding:12px 10px;white-space:normal;word-break:normal;overflow-wrap:break-word;vertical-align:middle}
+.table-wrap th{white-space:nowrap;overflow-wrap:normal}
+.table-wrap .badge{white-space:normal;display:inline-block;margin:2px 2px 2px 0}
+.table-wrap td.aksi{white-space:normal;word-break:normal;min-width:120px}
+.table-wrap td.aksi>*{margin:2px 4px 2px 0}
+.table-wrap td.aksi form{display:inline-block}
+
+/* ===== Foto cover buku ===== */
+.thumb{width:46px;height:62px;object-fit:cover;border-radius:8px;display:block;background:#f1f0fb;box-shadow:0 2px 6px rgba(109,114,214,.2)}
+.thumb-ph{display:grid;place-items:center;font-size:1.4rem}
+.cover-field{grid-column:1/-1}
+.cover-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.preview{width:84px;height:116px;object-fit:cover;border-radius:12px;box-shadow:var(--shadow)}
+.cover-input{flex:1;min-width:220px}.cover-input input[type=file]{padding:10px;background:#fbfbfe}
+.cover-input small{display:block;margin-top:6px;color:var(--muted)}
+.cover-input .cek{display:flex;align-items:center;gap:8px;margin-top:8px;font-weight:500;color:var(--rose-text)}
+.cover-input .cek input{width:auto}
+
+/* Baris ringkasan denda di bawah tabel laporan */
+.table-wrap tr.total-row td{background:#f7f6ff;color:var(--heading);font-size:.95rem;font-weight:600;text-transform:none;letter-spacing:0;border-top:1px solid var(--line)}
+.table-wrap tr.total-row td small{font-weight:400;color:var(--muted)}
+.table-wrap tr.total-row td:last-child{color:var(--primary-dark);font-weight:700;white-space:nowrap}
+.table-wrap tr.total-row:hover td{background:#f7f6ff}
